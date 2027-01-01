@@ -1,220 +1,103 @@
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Gone Kiting</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #052436;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<style>#status{background:radial-gradient(ellipse at 50% 116%,#147784,#082e43 52%,#061625)}#status::before{content:'GONE KITING';padding-top:100px;background:url('index.png') center top / 100px auto no-repeat;font:italic 900 clamp(30px,5vw,66px) Arial,sans-serif;letter-spacing:-.04em}#status::after{content:'EL GOUNA  /  CAUÍPE';margin:12px 0 48px;color:#68f1de;font:700 13px Arial,sans-serif;letter-spacing:.23em}#status-progress{accent-color:#ff7135;bottom:19%;width:min(370px,62vw);height:8px}</style>
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":384488,"index.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gone Kiting – gratis kitesurfing-spill for Mac, Windows og nettleser</title>
+<meta name="description" content="Spill Gone Kiting, et gratis kitespill i 3D. Lær å styre kiten i kiteskolen, prøv boardoff og kiteloops, og jakt på ny rekord i El Gouna og Cauípe.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#062536">
+<link rel="canonical" href="https://bjornno.github.io/gonekiting-play/">
+<link rel="icon" href="index.icon.png">
+<link rel="preload" href="race.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="coast.css">
+<meta property="og:title" content="Gone Kiting · Kitesurfing i 3D">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Fra første vannstart til dobbel kiteloop. Ta et kurs i spillet eller dra rett ut i lagunen.">
+<meta property="og:url" content="https://bjornno.github.io/gonekiting-play/">
+<meta property="og:image" content="https://bjornno.github.io/gonekiting-play/lagoon.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Gone Kiting","url":"https://bjornno.github.io/gonekiting-play/","image":"https://bjornno.github.io/gonekiting-play/lagoon.jpg","description":"Gratis kitesurfing-spill i 3D med kiteskole, fri kjøring og triks i Egypt og Brasil.","genre":["Kitesurfing","Sports simulation"],"gamePlatform":["macOS","Windows","Web browser"],"operatingSystem":"macOS, Windows, Web","applicationCategory":"GameApplication","inLanguage":"nb","playMode":"SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}
+</script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="gamepad" viewBox="0 0 32 24"><path d="M10 4h12q5 0 6 6l2 8q0 5-4 3l-5-5H11l-5 5q-4 2-4-3l2-8q1-6 6-6Z M7 10h6m-3-3v6m10-2h2m1-3h2" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/></symbol>
+</svg>
+<main>
+<section class="hero">
+<header>
+<a class="logo" href="./"><img src="wing.svg" width="41" height="36" alt="">Gone Kiting</a>
+<nav><a href="#skole">Kiteskole</a><a href="#xbox">Xbox-oppsett</a><a class="jump" href="play.html">Spill nå ↗</a></nav>
+</header>
+<div class="intro">
+<div class="eyebrow"><b></b> EL GOUNA &nbsp; / &nbsp; CAUÍPE</div>
+<h1>Gone Kiting</h1>
+<p>Finn kanten, send kiten opp og dra inn baren.<br>Hvor lenge klarer du å holde deg i lufta?</p>
+<div class="actions">
+<a href="downloads/Gone-Kiting-Mac.zip" download><svg><use href="#download"/></svg>Last ned for Mac</a>
+<a href="downloads/Gone-Kiting-Windows.zip" download><svg><use href="#download"/></svg>Windows</a>
+<a class="browser" href="play.html">Spill i nettleser <span>↗</span></a>
+</div>
+<small>Gratis kitespill i 3D &nbsp; · &nbsp; Vi anbefaler nedlasting for jevnere flyt.</small>
+</div>
+<div class="herofoot">
+<a href="#xbox"><svg><use href="#gamepad"/></svg>Xbox-kontroller anbefales også i nettleseren.</a>
+<a href="intro.mp4" class="watch" id="watch"><span>▶</span> Se intro <em>0:40</em></a>
+</div>
+</section>
+<dialog aria-label="Se introfilmen"><button aria-label="Lukk film">×</button><video playsinline controls preload="none" poster="lagoon.jpg" src="intro.mp4" aria-label="Spillopptak med launch, hopp og triks i begge lagunene"></video></dialog>
+<article>
+<section id="skole">
+<div class="eyebrow">01 &nbsp; / &nbsp; FØRSTE ØKT</div>
+<h2>Fra strand til første hopp</h2>
+<p>Velg El Gouna i Egypt eller Cauípe i Brasil. Start med en 9 m² kite og 22 knop, eller velg vind, bølger og utstyr selv.</p>
+<p><strong>Kiteskolen</strong> viser knappene mens du spiller. Prøv treningskiten på land, gi tegn til hjelperen og test sikkerhetsutløseren. Hent brettet med bodydrag, ta en vannstart, kryss mot vinden og land ditt første hopp.</p>
+<p>Velg <strong>Fri kjøring</strong> for å hoppe over kurset. Skriv inn navn i menyen for å lagre den beste poengsummen din på denne enheten. Kombiner spinn, boardoff og kiteloop i samme hopp for ekstra poeng.</p>
+<small>Dette er spilltrening. For ekte kiting bør du lære med en instruktør. <a href="https://www.ikointl.com/course/kiteboarder/discovery">Om introduksjonskurset hos IKO</a></small>
+</section>
+<section id="xbox">
+<div class="eyebrow">02 &nbsp; / &nbsp; KONTROLLER</div>
+<h2>Få følelsen av baren</h2>
+<p>Med Xbox-kontroller kan du dosere draget med begge avtrekkerne og styre kiten ved å trekke mer på én side.</p>
+<details open><summary>Koble til Xbox-kontroller</summary>
+<p>Slå på en Bluetooth-kompatibel kontroller med Xbox-knappen. Hold inne den lille paringsknappen på toppen til logoen blinker raskt.</p>
+<p><a href="https://support.apple.com/no-no/111101">Mac</a> – Åpne Systeminnstillinger → Bluetooth. Finn Xbox Wireless Controller og velg Koble til.</p>
+<p><a href="https://support.xbox.com/en-US/help/hardware-network/controller/connect-xbox-wireless-controller-to-pc">Windows</a> – Velg Innstillinger → Bluetooth og enheter → Legg til enhet → Bluetooth. Velg kontrolleren. Du kan også bruke en USB-datakabel.</p>
+<p><strong>I nettleseren</strong> – Åpne spillet på datamaskinen, klikk i spillvinduet og trykk på en knapp. Bruk styrekorset i menyen og A for å velge. Hvis det står «Tastatur», prøv en knapp til eller last spillet på nytt med kontrolleren tilkoblet.</p></details>
+<details><summary>Hurtigguide for tastatur og Xbox</summary>
+<table><thead><tr><th>Handling</th><th>Tastatur</th><th>Xbox</th></tr></thead>
+<tbody>
+<tr><td>Styr kiten</td><td>← / →</td><td>LT / RT</td></tr>
+<tr><td>Inn / ut med baren</td><td>↓ / ↑</td><td>Trekk / slipp begge</td></tr>
+<tr><td>Kant / flat ut</td><td>S / W</td><td>Venstre spak ned / sentrer</td></tr>
+<tr><td>Flagg ut</td><td>Backspace</td><td>Klikk begge spakene</td></tr>
+<tr><td>Spinn / roll</td><td>Z, C / J, K</td><td>Høyre spak</td></tr>
+<tr><td>Boardoff / loop</td><td>O / T</td><td>Venstre spak opp / kryss opp</td></tr>
+<tr><td>Kamera / hjelp</td><td>V / H</td><td>X / Meny</td></tr>
+</tbody></table></details>
+<details><summary>Installering og ytelse</summary>
+<p>På Mac pakker du ut ZIP-filen og flytter Gone Kiting til Programmer. På Windows x64 pakker du ut hele mappen og åpner Gone Kiting.exe med .pck-filen i samme mappe.</p>
+<p>Dette er en testversjon. Mac-appen er lokalt signert uten Apple-notarisering og Windows-versjonen er usignert. Operativsystemet kan varsle eller blokkere åpning. Du kan alltid <a href="play.html">spille i nettleseren</a>.</p>
+<p>Bruk grafikkvalget Rask om maskinen blir varm. G bytter grafikk i spillet. H setter økten på pause. Lukk andre spillfaner før du starter.</p>
+</details>
+</section>
+</article>
+<footer><a class="logo" href="./"><img src="wing.svg" width="34" height="30" alt=""> Gone Kiting</a><span>0.17.0 &nbsp; / &nbsp; Kitesurfing simulator</span><a href="play.html">Spill i nettleseren ↗</a></footer>
+</main>
+<script>
+const film=document.querySelector('video'), modal=document.querySelector('dialog');
+document.querySelector('#watch').addEventListener('click', event=>{
+ if (!modal.showModal) return;
+ event.preventDefault();
+ modal.showModal();
+ film.play().catch(()=>{});
+});
+modal.querySelector('button').onclick=()=>modal.close();
+modal.onclose=()=>film.pause();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+</script>
+</body>
 </html>
-
