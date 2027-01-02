@@ -63,3 +63,4 @@ footer span{color:#cee3ea}
 .intro small{font-size:clamp(16px,1.24vw,22px);font-weight:bold;color:#fff;max-width:640px}
 .intro small strong{color:var(--mint)}
 @media(max-width:690px){nav a[href="#xbox"]{display:none}.actions .browser{order:-1}.herofoot{padding:18px 0}.intro small{font-size:15px}}
+#about h2{font-size:clamp(1.5rem,3.1vw,2.6rem);letter-spacing:-.025em}
