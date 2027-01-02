@@ -1,26 +1,26 @@
 <!doctype html>
-<html lang="nb">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gone Kiting – gratis kitesurfing-spill for Mac, Windows og nettleser</title>
-<meta name="description" content="Spill Gone Kiting, et gratis kitespill i 3D. Lær å styre kiten i kiteskolen, prøv boardoff og kiteloops, og jakt på ny rekord i El Gouna og Cauípe.">
+<title>Gone Kiting – free 3D kitesurfing game for Mac, Windows and mobile web</title>
+<meta name="description" content="Play Gone Kiting, a free 3D kitesurfing simulator with kite school, big air tricks and a global leaderboard. Fly on desktop or mobile.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#062536">
 <link rel="canonical" href="https://bjornno.github.io/gonekiting-play/">
 <link rel="icon" href="index.icon.png">
 <link rel="preload" href="race.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="coast.css">
-<meta property="og:title" content="Gone Kiting · Kitesurfing i 3D">
+<meta property="og:title" content="Gone Kiting · 3D kitesurfing">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Fra første vannstart til dobbel kiteloop. Ta et kurs i spillet eller dra rett ut i lagunen.">
+<meta property="og:description" content="From your first water start to double loops. Learn in kite school or head straight to the lagoon.">
 <meta property="og:url" content="https://bjornno.github.io/gonekiting-play/">
 <meta property="og:image" content="https://bjornno.github.io/gonekiting-play/lagoon.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Gone Kiting","url":"https://bjornno.github.io/gonekiting-play/","image":"https://bjornno.github.io/gonekiting-play/lagoon.jpg","description":"Gratis kitesurfing-spill i 3D med kiteskole, fri kjøring og triks i Egypt og Brasil.","genre":["Kitesurfing","Sports simulation"],"gamePlatform":["macOS","Windows","Web browser"],"operatingSystem":"macOS, Windows, Web","applicationCategory":"GameApplication","inLanguage":"nb","playMode":"SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}
+{"@context":"https://schema.org","@type":"VideoGame","name":"Gone Kiting","url":"https://bjornno.github.io/gonekiting-play/","image":"https://bjornno.github.io/gonekiting-play/lagoon.jpg","description":"Gratis kitesurfing-spill i 3D med kiteskole, fri kjøring og triks i Egypt og Brasil.","genre":["Kitesurfing","Sports simulation"],"gamePlatform":["macOS","Windows","Web browser"],"operatingSystem":"macOS, Windows, Web","applicationCategory":"GameApplication","inLanguage":["en","nb"],"playMode":"SinglePlayer","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"}}
 </script>
-</head>
+<script src="locale.js"></script></head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
 <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
@@ -30,62 +30,61 @@
 <section class="hero">
 <header>
 <a class="logo" href="./"><img src="wing.svg" width="41" height="36" alt="">Gone Kiting</a>
-<nav><a href="#skole">Kiteskole</a><a href="#xbox">Xbox-oppsett</a><a class="jump" href="play.html">Spill nå ↗</a></nav>
-</header>
+<nav><a href="#skole"><span data-no="Kiteskole">Kite school</span></a><a href="#xbox"><span data-no="Styring">Controls</span></a><a href="#about"><span data-no="Om">About</span></a><button id="language" data-no="EN">NO</button></nav></header>
 <div class="intro">
 <div class="eyebrow"><b></b> EL GOUNA &nbsp; / &nbsp; CAUÍPE</div>
 <h1>Gone Kiting</h1>
-<p>Finn kanten, send kiten opp og dra inn baren.<br>Hvor lenge klarer du å holde deg i lufta?</p>
+<p><span data-no="Finn kanten, send kiten opp og dra inn baren.">Load your edge, send the kite and pull in.</span><br><span data-no="Hvor lenge klarer du å holde deg i lufta?">How long can you stay in the air?</span></p>
 <div class="actions">
-<a href="downloads/Gone-Kiting-Mac.zip" download><svg><use href="#download"/></svg>Last ned for Mac</a>
+<a href="downloads/Gone-Kiting-Mac.zip" download><svg><use href="#download"/></svg><span data-no="Last ned for Mac">Download for Mac</span></a>
 <a href="downloads/Gone-Kiting-Windows.zip" download><svg><use href="#download"/></svg>Windows</a>
-<a class="browser" href="play.html">Spill i nettleser <span>↗</span></a>
+<a class="browser" href="play.html"><span data-no="Spill i nettleser">Play in browser</span> <span>↗</span></a>
 </div>
-<small>Gratis kitespill i 3D &nbsp; · &nbsp; Vi anbefaler nedlasting for jevnere flyt.</small>
+<small><strong><span data-no="Best spillopplevelse">Best experience</span></strong> · <span data-no="Last ned på PC eller Mac, spill i fullskjerm (F11) og bruk Xbox-kontroller.">Download to a desktop or laptop, play full screen (F11) and use an Xbox controller.</span></small>
 </div>
 <div class="herofoot">
-<a href="#xbox"><svg><use href="#gamepad"/></svg>Xbox-kontroller anbefales også i nettleseren.</a>
-<a href="intro.mp4" class="watch" id="watch"><span>▶</span> Se intro <em>0:40</em></a>
+<a href="#xbox"><svg><use href="#gamepad"/></svg><span data-no="Vi anbefaler Xbox også i nettleseren.">We recommend Xbox in the browser too.</span></a>
+<a href="intro.mp4" class="watch" id="watch"><span>▶</span> <span data-no="Se intro">Watch trailer</span> <em>0:40</em></a>
 </div>
 </section>
-<dialog aria-label="Se introfilmen"><button aria-label="Lukk film">×</button><video playsinline controls preload="none" poster="lagoon.jpg" src="intro.mp4" aria-label="Spillopptak med launch, hopp og triks i begge lagunene"></video></dialog>
+<dialog aria-label="Gone Kiting"><button aria-label="×">×</button><video playsinline controls preload="none" poster="lagoon.jpg" src="intro.mp4" aria-label="Spillopptak med launch, hopp og triks i begge lagunene"></video></dialog>
+
 <article>
 <section id="skole">
-<div class="eyebrow">01 &nbsp; / &nbsp; FØRSTE ØKT</div>
-<h2>Fra strand til første hopp</h2>
-<p>Velg El Gouna i Egypt eller Cauípe i Brasil. Start med en 9 m² kite og 22 knop, eller velg vind, bølger og utstyr selv.</p>
-<p><strong>Kiteskolen</strong> viser knappene mens du spiller. Prøv treningskiten på land, gi tegn til hjelperen og test sikkerhetsutløseren. Hent brettet med bodydrag, ta en vannstart, kryss mot vinden og land ditt første hopp.</p>
-<p>Velg <strong>Fri kjøring</strong> for å hoppe over kurset. Skriv inn navn i menyen for å lagre den beste poengsummen din på denne enheten. Kombiner spinn, boardoff og kiteloop i samme hopp for ekstra poeng.</p>
-<small>Dette er spilltrening. For ekte kiting bør du lære med en instruktør. <a href="https://www.ikointl.com/course/kiteboarder/discovery">Om introduksjonskurset hos IKO</a></small>
+<div class="eyebrow">01 &nbsp; / &nbsp; <span data-no="FØRSTE ØKT">FIRST SESSION</span></div>
+<h2><span data-no="Fra strand til første hopp">From beach to big air</span></h2>
+<p><span data-no="Start med 9 m² og 22 knop i El Gouna i Egypt eller Cauípe i Brasil. Velg kite, vind og bølger i menyen.">Start with a 9 m² kite in 22 knots in El Gouna, Egypt or Cauípe, Brazil. Choose your kite, wind and waves in the menu.</span></p>
+<p><span data-no="Kiteskolen tar deg gjennom launch, styring, sikkerhetsutløser, bodydrag, henting av brett og vannstart. Lær å krysse, snu og hoppe. Velg Fri kjøring for å hoppe over kurset.">Kite school takes you through launching, steering, safety release, body dragging, board recovery and water starts. Learn to ride upwind, turn and jump. Choose Free ride to skip the course.</span></p>
+<small><span data-no="Dette er spilltrening. For ekte kiting bør du lære med en instruktør.">Game training only. Learn real kitesurfing with an instructor.</span></small>
+<details open><summary><span data-no="Spill på mobilen">Play on your phone</span></summary>
+<p><span data-no="Snu mobilen på langs. Trykk Fri kjøring, Til vannet og Start. Styr og trekk inn med høyre tommel. Sving med venstre og dra ned for å kante. Trykk Hopp i fart. Sveip sidelengs på venstre felt for spinn og opp eller ned for roll. Hold Boardoff eller Loop og slipp før landing.">Turn your phone sideways. Tap Free ride, To water, then Start. Steer and pull in with your right thumb. Use your left to turn and pull down to edge. Tap Jump at speed. Swipe left or right on the left pad for spins, up or down for rolls. Hold Boardoff or Loop, then release before landing.</span></p></details>
+<details><summary><span data-no="Konkurrer på tvers av plattformer">Compete across platforms</span></summary>
+<p><span data-no="Velg kallenavn og slå på offentlig deling i startmenyen. Høyde, flytid og landede kombinasjoner teller i beste økt. Topp ti er felles for nett, Mac og Windows. Bare kallenavn og poeng vises offentlig. En tilfeldig ID per navn på enheten knytter hoppene sammen. La deling være av for kun lokal lagring.">Enter a nickname and enable public sharing in the start menu. Height, air time and landed combos count toward your best session. The global top ten spans web, Mac and Windows. Only your nickname and score appear publicly. A random device ID per name links your jumps. Leave sharing off to save locally.</span></p></details>
 </section>
 <section id="xbox">
-<div class="eyebrow">02 &nbsp; / &nbsp; KONTROLLER</div>
-<h2>Få følelsen av baren</h2>
-<p>Med Xbox-kontroller kan du dosere draget med begge avtrekkerne og styre kiten ved å trekke mer på én side.</p>
-<details open><summary>Koble til Xbox-kontroller</summary>
-<p>Slå på en Bluetooth-kompatibel kontroller med Xbox-knappen. Hold inne den lille paringsknappen på toppen til logoen blinker raskt.</p>
-<p><a href="https://support.apple.com/no-no/111101">Mac</a> – Åpne Systeminnstillinger → Bluetooth. Finn Xbox Wireless Controller og velg Koble til.</p>
-<p><a href="https://support.xbox.com/en-US/help/hardware-network/controller/connect-xbox-wireless-controller-to-pc">Windows</a> – Velg Innstillinger → Bluetooth og enheter → Legg til enhet → Bluetooth. Velg kontrolleren. Du kan også bruke en USB-datakabel.</p>
-<p><strong>I nettleseren</strong> – Åpne spillet på datamaskinen, klikk i spillvinduet og trykk på en knapp. Bruk styrekorset i menyen og A for å velge. Hvis det står «Tastatur», prøv en knapp til eller last spillet på nytt med kontrolleren tilkoblet.</p></details>
-<details><summary>Hurtigguide for tastatur og Xbox</summary>
-<table><thead><tr><th>Handling</th><th>Tastatur</th><th>Xbox</th></tr></thead>
-<tbody>
-<tr><td>Styr kiten</td><td>← / →</td><td>LT / RT</td></tr>
-<tr><td>Inn / ut med baren</td><td>↓ / ↑</td><td>Trekk / slipp begge</td></tr>
-<tr><td>Kant / flat ut</td><td>S / W</td><td>Venstre spak ned / sentrer</td></tr>
-<tr><td>Flagg ut</td><td>Backspace</td><td>Klikk begge spakene</td></tr>
-<tr><td>Spinn / roll</td><td>Z, C / J, K</td><td>Høyre spak</td></tr>
-<tr><td>Boardoff / loop</td><td>O / T</td><td>Venstre spak opp / kryss opp</td></tr>
-<tr><td>Kamera / hjelp</td><td>V / H</td><td>X / Meny</td></tr>
-</tbody></table></details>
-<details><summary>Installering og ytelse</summary>
-<p>På Mac pakker du ut ZIP-filen og flytter Gone Kiting til Programmer. På Windows x64 pakker du ut hele mappen og åpner Gone Kiting.exe med .pck-filen i samme mappe.</p>
-<p>Dette er en testversjon. Mac-appen er lokalt signert uten Apple-notarisering og Windows-versjonen er usignert. Operativsystemet kan varsle eller blokkere åpning. Du kan alltid <a href="play.html">spille i nettleseren</a>.</p>
-<p>Bruk grafikkvalget Rask om maskinen blir varm. G bytter grafikk i spillet. H setter økten på pause. Lukk andre spillfaner før du starter.</p>
-</details>
-</section>
-</article>
-<footer><a class="logo" href="./"><img src="wing.svg" width="34" height="30" alt=""> Gone Kiting</a><span>0.17.0 &nbsp; / &nbsp; Kitesurfing simulator</span><a href="play.html">Spill i nettleseren ↗</a></footer>
+<div class="eyebrow">02 &nbsp; / &nbsp; <span data-no="STYRING">CONTROLS</span></div>
+<h2><span data-no="Få følelsen av baren">Feel the bar</span></h2>
+<p><span data-no="Klem inn begge avtrekkerne for kraft, og dra mer på én side for å styre. Andre kontrollere med to analoge avtrekkere, som DualSense, kan fungere hvis de gjenkjennes som standard spillkontroller. Knappene vises med Xbox-navn.">Squeeze both triggers for power, one more than the other to steer. Other controllers with two analog triggers, such as DualSense, may work if recognized as a standard gamepad. Button hints use Xbox labels.</span></p>
+<details open><summary><span data-no="Koble til Xbox-kontroller">Connect an Xbox controller</span></summary>
+<p><span data-no="Bruk USB eller slå på en Bluetooth-kompatibel kontroller. Hold inne paringsknappen til Xbox-logoen blinker raskt.">Use USB or turn on a Bluetooth-compatible controller. Hold the pairing button until the Xbox logo flashes quickly.</span></p>
+<p><a href="https://support.apple.com/no-no/111101">Mac</a> · <span data-no="Systeminnstillinger → Bluetooth → Xbox Wireless Controller → Koble til.">System Settings → Bluetooth → Xbox Wireless Controller → Connect.</span></p>
+<p><a href="https://support.xbox.com/en-US/help/hardware-network/controller/connect-xbox-wireless-controller-to-pc">Windows</a> · <span data-no="Innstillinger → Bluetooth og enheter → Legg til enhet → Bluetooth. Velg kontrolleren.">Settings → Bluetooth & devices → Add device → Bluetooth. Choose your controller.</span></p>
+<p><span data-no="I nettleseren klikker du i spillet og trykker på en knapp. Bruk styrekorset og A for å velge.">In a browser, click in the game and press a button. Use the D-pad and A to select.</span></p></details>
+<details><summary><span data-no="Hurtigguide for tastatur og Xbox">Keyboard & Xbox guide</span></summary><table><tbody>
+<tr><td><span data-no="Styr kiten">Steer kite</span></td><td>← / →</td><td>LT / RT</td></tr>
+<tr><td><span data-no="Inn / ut med baren">Sheet in / out</span></td><td>↓ / ↑</td><td><span data-no="Trekk / slipp begge">Pull / release both</span></td></tr>
+<tr><td><span data-no="Kant / flat ut">Edge / flatten</span></td><td>S / W</td><td><span data-no="Venstre spak ned / sentrer">Left stick down / center</span></td></tr>
+<tr><td><span data-no="Flagg ut">Safety release</span></td><td>Backspace</td><td><span data-no="Klikk begge spakene">Click both sticks</span></td></tr>
+<tr><td><span data-no="Spinn / roll">Spin / roll</span></td><td>Z, C / J, K</td><td><span data-no="Høyre spak">Right stick</span></td></tr>
+<tr><td>Boardoff / loop</td><td>O / T</td><td><span data-no="Venstre spak opp / kryss opp">Left stick up / D-pad up</span></td></tr>
+<tr><td><span data-no="Kamera / hjelp">Camera / help</span></td><td>V / H</td><td><span data-no="X / Meny">X / Menu</span></td></tr>
+<tr><td><span data-no="Hovedmeny">Main menu</span></td><td>F2</td><td><span data-no="Pause + Visning">Pause + View</span></td></tr></tbody></table></details>
+<details><summary><span data-no="Installasjon og ytelse">Installation and performance</span></summary>
+<p><span data-no="Pakk ut og flytt Mac-appen til Programmer. På Windows x64 pakker du ut hele mappen og beholder .pck ved siden av .exe. Testversjonen er lokalt signert på Mac uten Apple-notarisering og usignert på Windows. Systemet kan blokkere den. Velg Rask grafikk (G) for lavere belastning. H setter spillet på pause.">Unzip and move the Mac app to Applications. On Windows x64, extract the entire folder and keep the .pck beside the .exe. This test build is locally signed on Mac without Apple notarization and unsigned on Windows. Your system may block it. Choose Fast graphics (G) to reduce load. Pause with H.</span></p></details>
+</section></article>
+<article id="about"><section><div class="eyebrow">03 &nbsp; / &nbsp; <span data-no="OM GONE KITING">ABOUT GONE KITING</span></div><h2>Bjørn Nordlund</h2></section>
+<p><span data-no="Jeg ville lage spillet jeg selv savnet. Når jeg drar litt mer på én side, vil jeg kjenne at kiten svinger. Når jeg setter hælene i og sender kiten opp, vil jeg kjenne det lille øyeblikket der linene strammes og brettet slipper vannet. Det er det jeg prøver å få til med Gone Kiting. Så nær følelsen av å holde i en ekte kitebar som mulig.">I wanted to make the game I kept wishing for. When I pull a little harder on one side, I want to feel the kite turn. When I dig in my heels and send it overhead, I want that moment when the lines tighten and the board leaves the water. That’s what I’m chasing with Gone Kiting — as close as I can get to holding a real kite bar.</span></p></article>
+<footer><a class="logo" href="./"><img src="wing.svg" width="34" height="30" alt=""> Gone Kiting</a><span>0.18.0 &nbsp; / &nbsp; <span data-no="Kitesimulator">Kitesurfing simulator</span></span><a href="play.html"><span data-no="Spill i nettleseren ↗">Play in browser ↗</span></a></footer>
 </main>
 <script>
 const film=document.querySelector('video'), modal=document.querySelector('dialog');
